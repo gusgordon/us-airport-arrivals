@@ -1,0 +1,55 @@
+---
+title: "How much delay would cover nine in ten flights?"
+description: "An arrival percentile can leave out cancellations and diversions. Check both denominators for a route with public U.S. data and a local MCP tool."
+---
+
+At San Francisco, 93 minutes after schedule covered nine in ten **measured** evening arrivals from JFK. To cover nine in ten **scheduled** flights, the cutoff moved to 148 minutes.
+
+Those figures use July through September 2026 domestic reporting-carrier data. Each flight was scheduled to reach SFO between 18:00 and midnight local time. Here's how 33 missing arrival times changed the answer by 55 minutes.
+
+## Count the flights that need to make it
+
+In the [SFO counts](https://gusgordon.github.io/us-airport-arrivals/SFO/counts.json), the JFK evening group has 643 recorded gate arrivals, 32 cancellations and one diversion. Sort the 643 signed delays from earliest to latest.
+
+| Which flights count? | Flights | 90% rounded up | Delay at that rank |
+| --- | ---: | ---: | ---: |
+| Measured arrivals | 643 | 579 | 93 minutes |
+| Scheduled flights | 676 | 609 | 148 minutes |
+
+Both rows use the same list of 643 times. Only the rank changes. The jump depends on how far apart the late arrivals were.
+
+On JFK–Miami flights scheduled to arrive before 06:00, there were 64 measurements and eight cancellations. Covering nine in ten of 72 flights would require 65 arrivals. **No delay allowance could have met that target.**
+
+## Check a different airport
+
+[Download the 90% table](https://github.com/gusgordon/us-airport-arrivals/releases/download/mcp-v1.0.0/coverage-90.csv) or run this query with DuckDB after saving the file. The two cutoffs are in minutes relative to schedule. Negative values indicate early arrivals.
+
+```sql
+SELECT local_hours, scheduled, measured, status,
+       measured_cutoff_minutes, scheduled_cutoff_minutes
+FROM read_csv('coverage-90.csv', types = {'local_hours': 'VARCHAR'})
+WHERE origin = 'JFK' AND destination = 'SFO'
+ORDER BY local_hours;
+```
+
+There are 15,215 route and time groups. We withheld both cutoffs for 3,728 groups with fewer than 30 measured arrivals. Of the remaining 11,487 groups, 358 could never reach the scheduled target. For the 11,129 with both cutoffs, 1,698 needed at least 30 extra minutes when every scheduled flight counted. These are counts of groups. A low-frequency route and a high-frequency route each contribute one group per recorded window.
+
+## Ask an assistant locally
+
+Install [the MCP bundle](https://github.com/gusgordon/us-airport-arrivals/releases/tag/mcp-v1.0.0) in a client supporting the uv runtime. Or clone the tagged project and run the local command in the [setup instructions](https://github.com/gusgordon/us-airport-arrivals#ask-for-a-coverage-target). It uses a fixed quarter of public observations. The first setup installs dependencies. The tool reads only the included counts.
+
+```json
+{
+  "origin": "JFK",
+  "destination": "SFO",
+  "target_percent": 90
+}
+```
+
+Send those arguments to `gate_delay_cutoffs`. Choose a whole percentage from 1 through 100. The result contains one row per recorded window. A missing window had no flights in the sample. A blank scheduled cutoff with status `scheduled_target_unreachable` means the number required exceeds the number of observations. With `small_sample`, use counts alone.
+
+## Apply the result before booking
+
+Take the airports and scheduled local clock from the last segment of [a flight option](https://ignav.com/docs/response-format). For a connection through JFK, compare the JFK–SFO segment only. Keep the overnight date when working backward from a pickup. Subtract the time needed to leave the airport. The tool needs only airport codes and a target percentage.
+
+When a traveler already knows the time available, [count arrivals by that cutoff](https://ignav.com/docs/solutions/flight-search-apps#arrival-windows) instead. For [live fares and booking links](https://ignav.com/docs/mcp), use the flight search server separately. Weather, schedule changes and missed connections can all affect the trip. Past frequencies cannot predict any one arrival.

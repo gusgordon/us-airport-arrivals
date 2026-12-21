@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gusgordon/us-airport-arrivals",
+  "title": "US Arrival Windows",
+  "description": "Find gate delay cutoffs by route and time, counting canceled flights too. U.S. Q3 2026, offline.",
+  "websiteUrl": "https://ignav.com/docs/solutions/flight-search-apps#arrival-windows",
+  "repository": {
+    "url": "https://github.com/gusgordon/us-airport-arrivals",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/gusgordon/us-airport-arrivals/releases/download/mcp-v1.0.0/us-airport-arrivals.mcpb",
+      "fileSha256": "cbd72b1fadcb386dc4b031a6b6f9bba9963df9056aa8f02b7ebaba93ac16a7d0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 __pycache__/
 .ruff_cache/
 *.zip
+*.mcpb
+.venv/
 .DS_Store

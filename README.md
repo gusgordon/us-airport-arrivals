@@ -22,6 +22,29 @@ The [gate deadline tutorial](https://docs.page/gusgordon/us-airport-arrivals) sh
 
 The optional [Go reader and command](arrivals) apply that calculation to local files. You can use the fictional schedules included in the repository or the saved result of an [Ignav one-way flight search](https://ignav.com/docs/one-way). The command makes no network requests.
 
+## Ask for a coverage target
+
+How many minutes past schedule would have covered nine in ten flights, including cancellations and diversions? The [worked example](https://docs.page/gusgordon/us-airport-arrivals/gate-targets) compares the 579th and 609th observed delays on evening JFK–SFO flights. The two cutoffs differ by 55 minutes.
+
+The optional local MCP server exposes one read-only tool, `gate_delay_cutoffs`. Pass two airport codes and an integer `target_percent` from 1 to 100 (default 90). Each recorded six-hour window has separate ranks and cutoffs for measured and scheduled flights. If a target needs more arrivals than were recorded, the scheduled cutoff is null. Groups with fewer than 30 measurements return counts alone.
+
+Install [the MCPB release](https://github.com/gusgordon/us-airport-arrivals/releases/tag/mcp-v1.0.0) in a client that supports uv, or check out the `mcp-v1.0.0` tag. With [uv](https://docs.astral.sh/uv/) and Python 3.11 or later, replace the directory below with its absolute path and merge this entry into the client's configuration.
+
+```json
+{
+  "mcpServers": {
+    "arrival-windows": {
+      "command": "uv",
+      "args": ["run", "--locked", "--isolated", "--directory", "/path/to/us-airport-arrivals", "gate_targets.py"]
+    }
+  }
+}
+```
+
+Try asking for JFK to SFO at 90%. For the 18–24 window the result is 93 minutes among measured arrivals and 148 across scheduled flights. The first run installs dependencies. The server only reads bundled historical counts. Use the [live flight search server](https://ignav.com/docs/mcp) separately for present-day options.
+
+From the project root, `uv run --locked python coverage_table.py > coverage-90.csv` recreates the release table. Run `uv run --locked python -m unittest` to check both the study and the tool.
+
 ## Data dictionary
 
 - [airports.csv](docs/airports.csv) covers 260 destinations with at least 200 measured flights across at least 60 distinct flight dates. These airports account for 1,754,949 measured gate arrivals.
@@ -42,7 +65,7 @@ Use Python 3.11 or later with the standard library. Download the original [July]
 ```sh
 python3 measure.py july.zip august.zip september.zip
 python3 report.py
-python3 -m unittest
+python3 -m unittest test_report
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 

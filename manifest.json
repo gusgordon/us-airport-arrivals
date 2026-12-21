@@ -1,0 +1,56 @@
+{
+  "manifest_version": "0.4",
+  "name": "us-airport-arrivals",
+  "display_name": "Arrival Windows",
+  "version": "1.0.0",
+  "description": "Compare the gate delay needed to cover a chosen share of measured arrivals and all scheduled flights. Includes July–September 2026 U.S. counts. Runs locally after setup.",
+  "author": {
+    "name": "Ignav",
+    "url": "https://ignav.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gusgordon/us-airport-arrivals"
+  },
+  "homepage": "https://gusgordon.github.io/us-airport-arrivals/",
+  "documentation": "https://docs.page/gusgordon/us-airport-arrivals/gate-targets",
+  "server": {
+    "type": "uv",
+    "entry_point": "gate_targets.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--isolated",
+        "--locked",
+        "--directory",
+        "${__dirname}",
+        "gate_targets.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "gate_delay_cutoffs",
+      "description": "Compute signed delay cutoffs for a route and target percentage across local arrival windows."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "keywords": [
+    "flight-delays",
+    "airports",
+    "flight-schedules",
+    "transportation",
+    "travel"
+  ],
+  "license": "MIT"
+}
