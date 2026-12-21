@@ -1,0 +1,50 @@
+---
+title: "Which Bay Area airport leaves time to get into town?"
+description: "Compare LAX arrivals at SFO, OAK and SJC against one meeting time. Changing the ground allowance changes the ordering."
+---
+
+Suppose a traveler leaves Los Angeles for a 19:45 meeting. They have three hypothetical nonstop options scheduled to reach the gate at 18:15. Each has 90 minutes between gate arrival and the meeting.
+
+The traveler sets aside 45 minutes after a flight into SFO, 65 from OAK and 80 from SJC. These are sample budgets for leaving the terminal and reaching the meeting. Substitute your own estimates for the actual address.
+
+## Give each airport its own cutoff
+
+All three options depart from LAX. Each historical group covers scheduled arrivals from 18:00 to midnight, excluding midnight, for July through September 2026. Follow the airport links to inspect the underlying counts.
+
+| Airport | Time after the gate | Delay allowed | Measured arrivals within allowance |
+| --- | ---: | ---: | ---: |
+| [SFO](https://gusgordon.github.io/us-airport-arrivals/SFO/#explore?from=LAX&time=3&minutes=45) | 45 min | 45 min | 884 of 1,221 (72.4%) |
+| [OAK](https://gusgordon.github.io/us-airport-arrivals/OAK/#explore?from=LAX&time=3&minutes=25) | 65 min | 25 min | 138 of 178 (77.5%) |
+| [SJC](https://gusgordon.github.io/us-airport-arrivals/SJC/#explore?from=LAX&time=3&minutes=10) | 80 min | 10 min | 260 of 376 (69.1%) |
+
+OAK had the smallest sample and the largest share for these cutoffs. There was one cancellation into SFO and two into SJC. None of the groups had a diversion. The [data and calculation](https://gusgordon.github.io/us-airport-arrivals/methods/) use domestic gate arrivals reported to the U.S. Bureau of Transportation Statistics.
+
+## Change one assumption
+
+Allowing 30 minutes of delay at every airport puts SJC (293 of 376, 77.9%) ahead of SFO (763 of 1,221, 62.5%). With the sample ground times above, SJC drops behind SFO. A route's headline punctuality figure can point to a different choice than a deadline-specific comparison.
+
+To try a different meeting time, run the following from the root of the [repository](https://github.com/gusgordon/us-airport-arrivals) with Python 3. Keep the scheduled arrival at 18:15. Set `minutes_left` to the new gap and change each airport's ground time as needed.
+
+```python
+from pathlib import Path
+import json
+
+minutes_left = 90
+for code, ground in {"SFO": 45, "OAK": 65, "SJC": 80}.items():
+    path = Path("docs") / code / "counts.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    g = next(row for row in data["groups"]
+             if row["window"] == 3 and row["origin"] == "LAX")
+    cutoff = minutes_left - ground
+    met = sum(n for delay, n in g["minutes"] if delay <= cutoff)
+    measured = sum(n for _, n in g["minutes"])
+    print(code, cutoff, met, measured)
+```
+
+## Repeat it for your destination
+
+1. Look up [airports by city or region](https://ignav.com/docs/airports). A search for `bay area` is a starting point. Drop airports the traveler cannot use.
+2. Keep [bags, cabin and stops](https://ignav.com/docs/filtering) comparable. Use each itinerary's final airport and actual scheduled time. For connecting flights, the last segment's history cannot tell you whether someone boarded it.
+3. Recalculate the ground allowance and price the transfer. If a cheaper flight needs a more expensive ride, compare [the fare difference with the additional transfer cost](https://ignav.com/docs/solutions/fare-analytics#airport-history).
+
+The flight records contain no road, parking or transit times. The percentages describe previous flights under the stated allowance. They cannot tell you how many travelers attended a meeting on time.

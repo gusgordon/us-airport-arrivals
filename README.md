@@ -16,6 +16,12 @@ If departure delay is already known, [group flights by departure delay](https://
 
 For a fixed deadline, use the [arrival window skill](skills/compare-arrival-windows/SKILL.md). It works from schedules and public counts. Try comparing a morning and evening flight from JFK to SFO with the same 17-minute allowance.
 
+## Check a ride deadline
+
+The [gate deadline tutorial](https://docs.page/gusgordon/us-airport-arrivals) shows why a flight scheduled for 18:33 would need to arrive three minutes early for an 18:30 cutoff. [Compare three Bay Area airports](https://docs.page/gusgordon/us-airport-arrivals/bay-area) to try a different ground allowance for each one.
+
+The optional [Go reader and command](arrivals) apply that calculation to local files. You can use the fictional schedules included in the repository or the saved result of an [Ignav one-way flight search](https://ignav.com/docs/one-way). The command makes no network requests.
+
 ## Data dictionary
 
 - [airports.csv](docs/airports.csv) covers 260 destinations with at least 200 measured flights across at least 60 distinct flight dates. These airports account for 1,754,949 measured gate arrivals.

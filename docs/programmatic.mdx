@@ -1,0 +1,76 @@
+---
+title: "Count flights that arrived early in Go"
+description: "Match a route and a local time window, work with signed delay minutes and report missing groups without inventing a percentage."
+---
+
+A flight scheduled for 18:33 with an 18:30 deadline needs an arrival delay of **−3 minutes or less**. Include exactly −3. Treat a delay of zero as a miss.
+
+## Run the lookup
+
+In an empty directory with Go 1.22 or later, save [the SFO counts](https://gusgordon.github.io/us-airport-arrivals/SFO/counts.json) as `SFO.json`. Initialize the module.
+
+```sh
+go mod init example.com/mytrip
+go get github.com/gusgordon/us-airport-arrivals/arrivals@v1.0.0
+```
+
+Save the following as `main.go` and run `go run .`.
+
+```go
+package main
+
+import (
+    "fmt"
+    "log"
+    "os"
+    "time"
+
+    "github.com/gusgordon/us-airport-arrivals/arrivals"
+)
+
+func main() {
+    data, err := os.ReadFile("SFO.json")
+    if err != nil {
+        log.Fatal(err)
+    }
+    airport, err := arrivals.Parse(data)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if airport.Destination() != "SFO" {
+        log.Fatal("wrong airport")
+    }
+    c, found := airport.Lookup("JFK", 18, -3*time.Minute)
+    if !found {
+        log.Fatal("no matching group")
+    }
+    fmt.Printf("%d of %d measured, %d canceled, %d diverted\n",
+        c.Met, c.Measured, c.Canceled, c.Diverted)
+}
+```
+
+The [reader](https://github.com/gusgordon/us-airport-arrivals/tree/main/arrivals) reports **280 of 643 measured, 32 canceled, 1 diverted**. Hold on to the parsed airport to try several cutoffs or origins.
+
+## Check the answer without Go
+
+Run this in Python 3 with the same file. Each pair in `minutes` holds a signed delay followed by its frequency. There is no need to expand it into individual flights.
+
+```python
+import json
+from pathlib import Path
+
+airport = json.loads(Path("SFO.json").read_text(encoding="utf-8"))
+group = next(g for g in airport["groups"]
+             if g["origin"] == "JFK" and g["window"] == 3)
+met = sum(n for delay, n in group["minutes"] if delay <= -3)
+measured = sum(n for _, n in group["minutes"])
+print(met, measured, group["canceled"], group["diverted"])
+```
+
+Window three starts at 18:00. A 17:59 schedule belongs to window two, even if the actual flight arrived at 18:15. The `months` and `weekdays` arrays include these same flights. Keep those breakdowns separate.
+
+## Connect a search
+
+For [Ignav segments](https://ignav.com/docs/response-format), use the local hour for the group and subtract the UTC arrival timestamp from a deadline with an explicit UTC offset. A 30-second shortfall needs at least a one-minute early arrival in the whole-minute data.
+
+Before departure the comparison includes all recorded departure delays. If the flight has already left late, use [arrival history for a known departure delay](https://ignav.com/docs/solutions/flight-search-apps#arrival-history) instead. Neither calculation establishes whether a traveler can make a particular connection.

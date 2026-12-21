@@ -1,0 +1,35 @@
+---
+title: "Check a saved flight search against one deadline"
+description: "Read one-way itineraries locally with gatecheck, including overnight arrivals, airport changes and missing timestamps."
+---
+
+The [airport pickup example](https://docs.page/gusgordon/us-airport-arrivals) uses an 18:30 gate deadline. The command below applies it to three fictional JFK–SFO options in one local file.
+
+## Reproduce the table
+
+Use Go 1.22 or later. The first two commands download public examples. On its first run Go also downloads the command itself. The command never sends flight data or asks for a key.
+
+```sh
+curl -fsSL 'https://gusgordon.github.io/us-airport-arrivals/SFO/counts.json' -o SFO.json
+curl -fsSL 'https://raw.githubusercontent.com/gusgordon/us-airport-arrivals/arrivals/v1.0.0/arrivals/cmd/gatecheck/flights.json' -o flights.json
+go run github.com/gusgordon/us-airport-arrivals/arrivals/cmd/gatecheck@v1.0.0 SFO.json 2027-01-20T18:30:00-08:00 < flights.json
+```
+
+Check the third row. It should show an allowance of `-3m0s` and **280/643** measured arrivals. The schedule is January 20 at 18:33 in San Francisco, January 21 at 02:33 UTC. The deadline is also on January 21 in UTC.
+
+## Substitute your schedules
+
+Save the body of an [Ignav one-way flight search](https://ignav.com/docs/one-way) to a local file. Keep [the API key](https://ignav.com/docs/authentication) and account-scoped identifiers private. Reuse one response to test several deadlines. Only a fresh search uses the API.
+
+The program numbers the itineraries from one in their original order. Match each line to the corresponding fare yourself. The example file omits most fields. The reader needs only the last member of `outbound.segments`.
+
+- `departure_airport` selects the last flight's origin. For Boston to SFO via JFK, select JFK.
+- `arrival_airport` has to match the file. If a metro search also returns OAK, repeat the command with [the Oakland data](https://gusgordon.github.io/us-airport-arrivals/OAK/counts.json).
+- `arrival_time_local` selects a six-hour group. Its date may differ from the UTC date.
+- `arrival_time_utc` determines the time left before the deadline. When the API cannot resolve a repeated local time, the UTC value can be null. The program flags it. See [flight timestamps](https://ignav.com/docs/response-format).
+
+## Interpret missing observations
+
+A group can be absent, or it can contain only canceled or diverted flights. Both cases leave the measured percentage undefined. Show only counts for groups below 30 measured flights. For a different destination, check the [airport directory](https://gusgordon.github.io/us-airport-arrivals/#airports) for coverage.
+
+This command does not price alternatives or change bookings. If travelers choose an option, look up [booking links](https://ignav.com/docs/booking-links) separately using the original itinerary.

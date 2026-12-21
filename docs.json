@@ -1,0 +1,36 @@
+{
+  "name": "Arrival Windows",
+  "description": "Use historical flight arrival counts to check a gate deadline and compare airport options.",
+  "theme": {
+    "primaryLight": "#19685d",
+    "primaryDark": "#caf776"
+  },
+  "sidebar": [
+    {
+      "group": "Choose a flight",
+      "pages": [
+        {
+          "title": "Can I make my pickup?",
+          "href": "/"
+        },
+        {
+          "title": "Three Bay Area airports",
+          "href": "/bay-area"
+        }
+      ]
+    },
+    {
+      "group": "Work with schedules",
+      "pages": [
+        {
+          "title": "Check a saved search",
+          "href": "/schedules"
+        },
+        {
+          "title": "Count arrivals in Go",
+          "href": "/programmatic"
+        }
+      ]
+    }
+  ]
+}

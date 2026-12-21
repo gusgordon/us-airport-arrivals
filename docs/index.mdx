@@ -1,0 +1,34 @@
+---
+title: "Can I make my airport pickup?"
+description: "Compare three flights to SFO against the same 18:30 gate deadline. One would need to arrive three minutes early."
+---
+
+A ride leaves San Francisco International at 19:15. You want 45 minutes for bags and the walk to the car. That leaves a gate deadline of **18:30**. How do you compare flights scheduled to arrive on either side of that time?
+
+The three options below are fictional. The counts come from the [U.S. Bureau of Transportation Statistics reporting-carrier data](https://gusgordon.github.io/us-airport-arrivals/methods/) for July through September 2026.
+
+## Start with scheduled time
+
+Subtract each scheduled arrival from the deadline. A 17:55 flight can run 35 minutes late. An 18:33 flight needs to reach the gate at least three minutes early.
+
+| JFK to SFO | Sample fare | Delay allowed | Measured arrivals meeting it |
+| --- | ---: | ---: | ---: |
+| 17:55 | $245 | 35 minutes | 408 of 500 (81.6%) |
+| 18:05 | $229 | 25 minutes | 452 of 643 (70.3%) |
+| 18:33 | $169 | −3 minutes | 280 of 643 (43.5%) |
+
+[Open the first comparison](https://gusgordon.github.io/us-airport-arrivals/SFO/#explore?from=JFK&time=2&minutes=35) or [see the second](https://gusgordon.github.io/us-airport-arrivals/SFO/#explore?from=JFK&time=3&minutes=25). The slider begins at zero. For a negative cutoff, [sum signed minutes](https://docs.page/gusgordon/us-airport-arrivals/programmatic).
+
+## Why the samples change
+
+The first option uses all scheduled arrivals on that route from noon up to 18:00. Both later flights use the same 643 measured evening arrivals. Of those, 172 arrived between two minutes early and 25 minutes late, inclusive. They met the looser cutoff and missed the stricter one.
+
+The afternoon group also had 14 cancellations. The evening group had 32 cancellations and one diversion. If the question is how often **all scheduled flights** got to the gate by the cutoff, include these outcomes in the denominator. For the 18:05 option the result changes from 452 of 643 to 452 of 676 (66.9%).
+
+## Make the decision
+
+The 17:55 flight costs $16 more than the 18:05 one and gives ten more minutes of scheduled margin. If the pickup is inflexible, the $169 option already misses it on schedule after allowing for the walk.
+
+For an app, use [the actual arrival airport and both clocks](https://ignav.com/docs/response-format). You can [run this example offline](https://docs.page/gusgordon/us-airport-arrivals/schedules) or use [Ignav's example of comparing arrival windows](https://ignav.com/docs/solutions/flight-search-apps#arrival-windows) when the traveler wants the same tolerance on every flight.
+
+This is a historical comparison. Those flights span different days, airlines and weather. Treat the 45 minutes outside the aircraft as an assumption and change it for your trip.
