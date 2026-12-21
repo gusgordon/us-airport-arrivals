@@ -1,0 +1,31 @@
+.choice{display:grid;grid-template-columns:1.18fr 1fr;gap:27px;align-items:start;margin:0 0 42px}
+.choice form,.card{min-width:0}
+.choice form{padding:24px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.choice input{width:100%;display:block;font-size:16px;color:var(--ink);background:#fff;border:1px solid #a7b9b6;border-radius:8px;margin:6px 0 0;min-height:46px;padding:9px 10px;font-weight:500;cursor:auto}
+.choice .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.field{border-top:1px solid var(--line);padding-top:18px;margin-top:21px}
+.field h3{margin:0;font-size:18px;line-height:1.2}
+.card{background:var(--ink);color:#fff;padding:29px;border-radius:16px;overflow-wrap:anywhere}
+.card h2{color:var(--accent);margin:8px 0;font-size:clamp(32px,3.6vw,52px)}
+.card .eyebrow{color:#d3e7d1}
+.card p{font-size:16px;line-height:1.44}
+.case{border-top:1px solid #497172;padding-top:18px;margin-top:23px;font-size:16px}
+.case span{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-weight:600}
+.case .gauge{height:10px;margin:10px 0}
+.case i{display:block;height:100%;background:var(--accent)}
+.case small,.card .note{color:#c7ded3;line-height:1.43}
+.case:last-of-type i{background:#89dbd5}
+.card a{font-weight:550;color:var(--accent)}
+#refresh{font-size:14px;color:var(--teal);border-color:var(--line)}
+.choice .actions{justify-content:start;gap:15px}
+.choice form h2{font-size:22px}
+.choice .actions a{font-size:14px}
+.math{max-width:84ch}
+.math p{margin-bottom:13px}
+.math .eyebrow{margin-bottom:10px}
+.math h3{letter-spacing:-.02em;font-size:21px;margin:27px 0 9px}
+.formula{font:500 15px/1.6 var(--mono);background:#ecf3eb;border-left:4px solid var(--teal);padding:15px 18px}
+#outcome{font-weight:600}
+@media(max-width:840px){.choice{grid-template-columns:1fr;gap:14px}.card{padding:23px}.choice form{padding:21px}.intro{padding:35px 0 23px}}
+@media(max-width:475px){.choice .row{gap:10px}.choice .airports,.choice .assume{grid-template-columns:1fr}.card,.choice form{padding:17px}.choice input{padding:9px 7px}.choice form label{font-size:13px}.choice .actions{gap:10px}.case span{gap:5px}}
+@media(max-width:355px){.choice .row{grid-template-columns:1fr}}

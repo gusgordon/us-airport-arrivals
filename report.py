@@ -396,6 +396,7 @@ def directory(places, national):
 <section class="browse" id="airports"><div class="eyebrow">Airport directory</div>
 <h2>Find a destination</h2>
 <p>Choose an airport to test a cutoff. These {len(places)} reports cover {measured:,} measured arrivals on {routes:,} routes. The national figures include all 355 destinations.</p>
+<p>Choosing between fares? <a href="fare-choice/">Compare the extra fare with the cost of missing a pickup</a>.</p>
 {compare_table("Airport", items, "Domestic arrivals by destination", True)}</section>
 {distribution(national)}
 <section class="source"><h2>Work with the data</h2>
@@ -404,6 +405,69 @@ def directory(places, national):
         + end("./")
     )
     (OUT / "index.html").write_text(html, encoding="utf-8")
+
+
+def fare_choice(places):
+    title = "Is an earlier flight worth the higher fare?"
+    description = "Compare two fares and the cost of missing an airport pickup. See how often U.S. flights reached the gate by a local deadline in Q3 2026."
+    choices = "".join(
+        f'<option value="{code}"{" selected" if code == "SFO" else ""}>{code} · {escape(city)}</option>'
+        for code, city, _, _ in sorted(places)
+    )
+    controls = "".join(
+        f"""<div class="field"><h3>Option {key}</h3>
+<div class="row"><label>Arrival {key} · local<input required type="time" id="time{key}" value="{time}"></label>
+<label>Fare {key} · USD<input required type="number" id="price{key}" min="0" max="100000" step="0.01" inputmode="decimal" value="{price}"></label></div></div>"""
+        for key, time, price in (("A", "17:55", 245), ("B", "18:05", 229))
+    )
+    cases = "".join(
+        f"""<div class="case"><span>Option {key}<b id="share{key}"></b></span>
+<div class="gauge" aria-hidden="true"><i id="line{key}"></i></div>
+<small id="sample{key}"></small></div>"""
+        for key in ("A", "B")
+    )
+    html = (
+        head(title, description, "fare-choice/").replace(
+            '<script src="../explore.js" defer></script>',
+            '<link rel="stylesheet" href="choice.css">\n<script src="compare.js" defer></script>',
+        )
+        + f"""
+<div class="intro"><div class="eyebrow">Fare comparison <span>/</span> {PERIOD}</div>
+<h1>Is an earlier flight worth the higher fare?</h1>
+<p>Compare fares for two flights on the same route. Change the cost of missing a pickup to see when the extra time changes the decision.</p>
+<p class="byline">Use the same local date for both arrivals and the deadline. Prices are examples. The calculator uses public U.S. flight history.</p></div>
+<section class="choice" aria-label="Fare comparison">
+<form id="quote" autocomplete="off"><h2>Compare two options</h2>
+<div class="row airports"><label>Arrival airport<select id="to">{choices}</select></label>
+<label>Last departure airport<select id="from"><option value="JFK">JFK · New York, NY</option></select></label></div>
+<div class="row assume"><label>Gate deadline · local<input type="time" id="deadline" value="18:30" required></label>
+<label>Cost of a miss · USD<input type="number" id="miss" inputmode="decimal" value="100" min="0" max="100000" step="0.01" required></label></div>
+{controls}
+<div class="actions"><button type="button" id="refresh">Reset example</button><a id="airportLink" href="../SFO/">See airport data ↗</a></div>
+</form>
+<div class="card" aria-live="polite" aria-atomic="true">
+<div class="eyebrow">Break-even cost of a miss</div>
+<h2 id="amount">$127.86</h2>
+<p id="explain">In the JFK to SFO example, an earlier flight costs $16 more. See the calculation below.</p>
+<p id="outcome"></p>
+<div id="cases" hidden>{cases}<p class="note">The bars show the share of all scheduled flights reaching the gate by the deadline. The dollar figures combine fare and modeled miss cost. Differences use unrounded values.</p></div>
+<noscript><p>Turn on JavaScript to compare other routes. The example below needs no scripts.</p></noscript></div>
+</section>
+<section class="math"><div class="eyebrow">Worked example</div><h2>What could ten minutes buy?</h2>
+<p>A van leaves SFO at 19:15. Allowing 45 minutes for bags and the walk gives an 18:30 gate deadline. The $245 option can arrive 35 minutes late. The $229 option has 25 minutes.</p>
+<p>For the first flight, 408 of 514 scheduled afternoon arrivals from JFK met the 35-minute cutoff. For the second, 452 of 676 evening flights met 25 minutes. The two schedules fall on opposite sides of the 18:00 boundary. The samples differ, so the gap cannot be attributed to ten minutes alone.</p>
+<p class="formula">$16 ÷ (408/514 − 452/676) ≈ $127.86</p>
+<p>At $100 for an alternative ride, the earlier flight works out to $265.62 and the later one to $262.14. At $150, the earlier flight comes out lower. These modeled averages differ from the fare paid at checkout.</p>
+<h3>How the model works</h3>
+<p>Add the fare to the cost of a miss times the historical fraction of misses. A delay at the exact cutoff qualifies. The model assigns one cost to every late arrival beyond the cutoff, cancellation or diversion. Change it to test the assumption. A refund or an overnight stay could make those costs very different.</p>
+<p>Each sample spans six hours of scheduled local arrival times in the U.S. domestic <a href="../methods/">reporting-carrier dataset</a>. With fewer than 30 measurements the calculator shows counts only. It cannot predict an individual arrival, missed connection or time through the terminal. Avoid clock changes and overnight comparisons here.</p></section>
+<section class="source"><h2>Use a fare you can book</h2>
+<p>Try a route in <a href="https://ignav.com/playground">Ignav’s flight search playground</a>. Compare the same travelers, bags and currency. Enter the last segment’s airports and scheduled local arrival. The calculator downloads aggregate counts for the destination. Prices and times stay in this tab.</p>
+<p>Building a flight app? The <a href="https://ignav.com/docs/solutions/flight-search-apps#arrival-windows">arrival window guide</a> explains the segment match. The <a href="https://docs.page/gusgordon/us-airport-arrivals/fare-choice">reproducible example</a> includes the calculations. Check <a href="https://ignav.com/docs/booking-links">booking options</a> separately before relying on a quote.</p></section>"""
+        + end()
+    )
+    (OUT / "fare-choice").mkdir(exist_ok=True)
+    (OUT / "fare-choice/index.html").write_text(html, encoding="utf-8")
 
 
 def methods(national):
@@ -478,13 +542,14 @@ def build():
                 )
                 places.append((code, data["city"], count, row))
     directory(places, national)
+    fare_choice(places)
     methods(national)
     (OUT / ".nojekyll").touch()
     (OUT / "mark.svg").write_text(
         MARK.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"') + "\n",
         encoding="utf-8",
     )
-    urls = ["", "methods/", *(p[0] + "/" for p in places)]
+    urls = ["", "methods/", "fare-choice/", *(p[0] + "/" for p in places)]
     content = "".join(f"<url><loc>{ROOT}{slug}</loc></url>\n" for slug in urls)
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

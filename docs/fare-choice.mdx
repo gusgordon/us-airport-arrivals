@@ -1,0 +1,52 @@
+---
+title: "What is an earlier flight worth if I miss the last ride?"
+description: "Reproduce a fare comparison with exact fractions, U.S. gate arrival counts and a pickup deadline. See when a $16 premium breaks even."
+---
+
+A $245 ticket gets to San Francisco ten minutes before a $229 ticket. Both should make the last van. How expensive would a replacement ride have to be before the earlier ticket looks cheaper?
+
+[Try this comparison](https://gusgordon.github.io/us-airport-arrivals/fare-choice/) with the example fares. Change the cost of a miss from $100 to $150 and watch which option comes out lower.
+
+## Choose the right counts
+
+The [pickup example](https://docs.page/gusgordon/us-airport-arrivals) leaves a gate deadline of 18:30. Both schedules are fictional. The data cover U.S. domestic arrivals from JFK to SFO in July through September 2026.
+
+| Option | Arrival | Time available | Reached gate in time | Scheduled |
+| --- | --- | --- | ---: | ---: |
+| A · $245 | 17:55 | 35 minutes | 408 | 514 |
+| B · $229 | 18:05 | 25 minutes | 452 | 676 |
+
+The schedule for A falls in the noon to 18:00 group. B falls in the evening group. These samples cover different flights, airlines and travel dates. We cannot isolate the effect of those ten minutes.
+
+The counts in the right column include cancellations and diversions. Assume each miss creates the same extra cost, regardless of the cause. If each traveler would take a different alternative, or a cancellation leads to a refund, value those outcomes separately.
+
+## Reproduce the crossover in Python
+
+For a short exact calculation, subtract the two historical shares and divide the fare premium by the difference. Use the original fractions to avoid rounding a small gap too early.
+
+```python
+from fractions import Fraction
+
+a = Fraction(408, 514)
+b = Fraction(452, 676)
+threshold = (245 - 229) / (a - b)
+print(f"Break-even miss cost: ${float(threshold):.2f}")
+
+for miss in (100, 150):
+    earlier = 245 + (1 - a) * miss
+    later = 229 + (1 - b) * miss
+    print(miss, round(float(earlier), 2), round(float(later), 2))
+```
+
+The break-even cost is **$127.86**. With a $100 miss cost, the two modeled totals are $265.62 and $262.14. At $150 they are $275.93 and $278.70. The fare charged at checkout is separate.
+
+If both shares are equal, compare fares directly. If the higher fare has a lower share, it never catches up under the same nonnegative miss cost. A small difference between two historical shares can produce an unstable threshold. Compare a range of plausible costs before drawing a conclusion.
+
+## Substitute a real itinerary
+
+1. Run a [one-way search](https://ignav.com/docs/one-way) for the same travelers and cabin. Use [fare filters](https://ignav.com/docs/filtering) to keep bag allowances and stops comparable. Match currencies and use whole-party totals.
+2. From [each itinerary](https://ignav.com/docs/response-format), use the last outbound segment's airports and scheduled local arrival time. Work with verified quotes. Keep passenger details, keys and booking identifiers out of public tools.
+3. Enter the gate deadline after deducting walking time and baggage collection. The browser example uses a single local date without clock changes. For overnight or repeated times, use [the saved schedule example](https://docs.page/gusgordon/us-airport-arrivals/schedules) with dated instants.
+4. If a traveler chooses to proceed, request [live booking options](https://ignav.com/docs/booking-links) for that itinerary and check the current price. No threshold guarantees the trip will work.
+
+An assistant can follow the same [fare comparison steps](https://github.com/gusgordon/us-airport-arrivals/blob/main/skills/compare-flight-premiums/SKILL.md) using only counts and example fares.

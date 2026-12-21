@@ -22,6 +22,10 @@ The [gate deadline tutorial](https://docs.page/gusgordon/us-airport-arrivals) sh
 
 The optional [Go reader and command](arrivals) apply that calculation to local files. You can use the fictional schedules included in the repository or the saved result of an [Ignav one-way flight search](https://ignav.com/docs/one-way). The command makes no network requests.
 
+## Compare an earlier fare
+
+[Try two fare quotes](https://gusgordon.github.io/us-airport-arrivals/fare-choice/) against a pickup deadline. How much would a missed van need to cost to justify paying $16 more? The [worked example](https://docs.page/gusgordon/us-airport-arrivals/fare-choice) includes exact fractions. A [comparison skill](skills/compare-flight-premiums/SKILL.md) walks through the assumptions and cases without a positive break-even point. You can obtain a fresh quote in the [Ignav playground](https://ignav.com/playground).
+
 ## Ask for a coverage target
 
 How many minutes past schedule would have covered nine in ten flights, including cancellations and diversions? The [worked example](https://docs.page/gusgordon/us-airport-arrivals/gate-targets) compares the 579th and 609th observed delays on evening JFK–SFO flights. The two cutoffs differ by 55 minutes.

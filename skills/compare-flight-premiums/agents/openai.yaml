@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare flight premiums"
+  short_description: "Test an earlier fare against the cost of a missed ride"
+  default_prompt: "Use $compare-flight-premiums to compare my two fares and the break-even cost of missing a pickup."
