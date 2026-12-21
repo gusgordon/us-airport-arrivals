@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+type: dataset
+title: "Arrival Windows, U.S. domestic gate arrivals, July–September 2026"
+message: >-
+  Cite the specific airport report and credit the U.S. Bureau of Transportation
+  Statistics for the original flight records. Include any selected route,
+  arrival time window and minute cutoff.
+authors:
+  - name: Ignav
+    website: https://ignav.com/
+version: "1.0.0"
+commit: 356a8ac03276bd99fcf0cf964d78b9dd806ef63c
+date-released: "2026-12-20"
+license: MIT
+repository-code: https://github.com/gusgordon/us-airport-arrivals
+url: https://gusgordon.github.io/us-airport-arrivals/
+abstract: >-
+  Signed gate arrival delay distributions for U.S. domestic flights in Q3 2026.
+  The national sample contains 1,810,625 scheduled flights. Tables cover
+  260 destinations with at least 200 measured arrivals on at least 60 flight
+  dates and 6,144 directional airport pairs serving those destinations.
+keywords:
+  - flight delays
+  - airport arrivals
+  - air transportation
+references:
+  - type: data
+    authors:
+      - name: U.S. Bureau of Transportation Statistics
+    title: "Reporting Carrier On-Time Performance"
+    url: "https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ"
+    date-accessed: "2026-12-20"
