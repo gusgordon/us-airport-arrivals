@@ -14,6 +14,8 @@ For a connecting trip, pick the segment that actually arrives at the airport of 
 
 If departure delay is already known, [group flights by departure delay](https://ignav.com/docs/solutions/flight-search-apps#arrival-history) to ask how much time they recovered. The airport reports here include flights regardless of when they departed.
 
+For a fixed deadline, use the [arrival window skill](skills/compare-arrival-windows/SKILL.md). It works from schedules and public counts. Try comparing a morning and evening flight from JFK to SFO with the same 17-minute allowance.
+
 ## Data dictionary
 
 - [airports.csv](docs/airports.csv) covers 260 destinations with at least 200 measured flights across at least 60 distinct flight dates. These airports account for 1,754,949 measured gate arrivals.

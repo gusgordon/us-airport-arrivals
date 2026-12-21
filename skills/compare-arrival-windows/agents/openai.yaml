@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare arrival times by route"
+  short_description: "Compare historical arrival cutoffs across flight times"
+  default_prompt: "Use $compare-arrival-windows to compare my flight options by scheduled arrival time and the cutoff I care about."
