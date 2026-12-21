@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAC arrival delays in Jackson, WY · Q3 2026 · Arrival Windows</title>
+<meta name="description" content="JAC recorded 2,400 measured domestic arrivals. The median was 5 minutes early. At least 90% arrived within 60 minutes of schedule or early. Compare routes and time windows.">
+<link rel="canonical" href="https://gusgordon.github.io/us-airport-arrivals/JAC/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script src="../explore.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#report">Skip to report</a>
+<header><nav aria-label="Main">
+<a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 38 38" width="37" height="37" fill="none"><rect width="38" height="38" rx="10" fill="#17363a"/><g stroke="#caff76" stroke-width="2.6" stroke-linecap="round"><path d="M9 26h20M10 10l18 10m-11 0 6-3-2-8m-11 1-1 5"/></g></svg>Arrival Windows</a>
+<div><a href="../#airports">All airports</a><a href="../methods/">Methods</a><a href="https://github.com/gusgordon/us-airport-arrivals">Code ↗</a></div>
+</nav></header>
+<main id="report">
+
+<div class="intro">
+<div class="eyebrow"><a href="../#airports">All airports</a> <span>/</span> Destination report <span>/</span> July–September 2026</div>
+<h1>JAC <span>Jackson, WY</span></h1>
+<p>At least 9 in 10 measured domestic flights reached the gate by <strong>60 minutes after schedule</strong>. That cutoff was 1 minute earlier than the national figure of 61 minutes. A half-hour allowance covered 1,989 of 2,400 arrivals (82.9%).</p>
+<p class="byline">Analysis by <a rel="author nofollow" href="https://ignav.com/">Ignav</a> · Data from the U.S. Bureau of Transportation Statistics · 92 flight dates</p></div>
+<div class="stats"><div class="stat"><span>50th percentile</span><b>−5 min</b><small>Median gate delay</small></div><div class="stat"><span>90th percentile</span><b>+60 min</b><small>At least 9 in 10 arrived by then</small></div><div class="stat"><span>95th percentile</span><b>+104 min</b><small>At least 19 in 20 arrived by then</small></div><div class="stat"><span>On schedule or early</span><b>60.2%</b><small>1,446 of 2,400 arrivals</small></div></div>
+<section class="explore" id="explore" hidden>
+<div class="controls">
+<div class="eyebrow">Try a cutoff</div><h2>How many met the cutoff?</h2>
+<p>Choose a route and scheduled local arrival time. Early flights always count.</p>
+<div class="picks"><label>Flying from<select id="origin"><option value="">All origins</option><option value="ATL">ATL · Atlanta, GA</option><option value="CLT">CLT · Charlotte, NC</option><option value="DEN">DEN · Denver, CO</option><option value="DFW">DFW · Dallas/Fort Worth, TX</option><option value="EWR">EWR · Newark, NJ</option><option value="IAH">IAH · Houston, TX</option><option value="JFK">JFK · New York, NY</option><option value="LAX">LAX · Los Angeles, CA</option><option value="MSP">MSP · Minneapolis, MN</option><option value="ORD">ORD · Chicago, IL</option><option value="PDX">PDX · Portland, OR</option><option value="SAN">SAN · San Diego, CA</option><option value="SEA">SEA · Seattle, WA</option><option value="SFO">SFO · San Francisco, CA</option><option value="SJC">SJC · San Jose, CA</option><option value="SLC">SLC · Salt Lake City, UT</option></select></label>
+<label>Arrival at JAC<select id="window"><option value="">All hours</option><option value="0">00:00–05:59</option><option value="1">06:00–11:59</option><option value="2">12:00–17:59</option><option value="3">18:00–23:59</option></select></label></div>
+<label for="limit">Minutes after schedule <b id="minutes">30</b></label>
+<input id="limit" type="range" min="0" max="180" step="1" value="30">
+<div class="choices"><button type="button" data-min="0">By schedule</button><button type="button" data-min="14">Under 15</button><button type="button" data-min="30">30 min</button><button type="button" data-min="60">60 min</button><button type="button" data-min="60">90th pct.</button></div></div>
+<div class="answer"><div aria-live="polite" aria-atomic="true">
+<div id="rate"></div><p id="result"></p>
+<div class="gauge" aria-hidden="true"><span id="bar"></span></div>
+<p id="compare"></p><p id="disruptions"></p></div>
+<div class="actions"><a id="permalink" href="#explore">Link to this view</a><button id="reset" type="button">Reset</button></div>
+</div></section>
+<p class="note" id="fallback">Download <a href="counts.json">the minute counts</a> for custom thresholds. The interactive cutoff tool requires JavaScript.</p>
+<section><h2>When did flights reach the gate?</h2>
+<div class="stripes" aria-hidden="true"><i class="tone0" style="width:60.250000%"></i><i class="tone1" style="width:14.375000%"></i><i class="tone2" style="width:8.250000%"></i><i class="tone3" style="width:7.250000%"></i><i class="tone4" style="width:9.875000%"></i></div><div class="legend"><div><span><i class="tone0"></i>Early or exact</span><b>60.2%</b><small>1,446 flights</small></div><div><span><i class="tone1"></i>1–14 min late</span><b>14.4%</b><small>345 flights</small></div><div><span><i class="tone2"></i>15–30 min late</span><b>8.2%</b><small>198 flights</small></div><div><span><i class="tone3"></i>31–60 min late</span><b>7.2%</b><small>174 flights</small></div><div><span><i class="tone4"></i>Over 60 min late</span><b>9.9%</b><small>237 flights</small></div></div>
+<p class="note">In 2,432 scheduled flights, 20 were canceled (0.8%) and 12 were diverted (0.5%). The distribution uses the remaining 2,400 arrivals. Each flight counts once.</p></section>
+<section><h2>Scheduled arrival time at JAC</h2><p>The 90th percentile was 36 minutes late for flights due from 06:00 through 11:59 and 80 minutes late for flights due from 18:00 through 23:59. Routes and carriers can differ across windows.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="Arrival time windows">
+<table><caption class="sr">Arrival time windows, signed delays in minutes</caption>
+<thead><tr><th scope="col">Local hour</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="00:00–05:59" data-count="0"><th scope="row">00:00–05:59</th><td>0</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0</td></tr><tr data-name="06:00–11:59" data-count="521" data-p90="36" data-share="0.8829174664"><th scope="row">06:00–11:59</th><td>521</td><td>−7</td><td>+36</td><td>88.3%</td><td>0</td><td>3</td></tr><tr data-name="12:00–17:59" data-count="1234" data-p90="61" data-share="0.8330632091"><th scope="row">12:00–17:59</th><td>1,234</td><td>−5</td><td>+61</td><td>83.3%</td><td>7</td><td>8</td></tr><tr data-name="18:00–23:59" data-count="645" data-p90="80" data-share="0.7767441860"><th scope="row">18:00–23:59</th><td>645</td><td>−2</td><td>+80</td><td>77.7%</td><td>13</td><td>1</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p></section>
+<section id="origins"><h2>Where did flights to JAC start?</h2>
+<p>Each row covers the final flight from one origin airport. The counts include all scheduled arrival times.</p>
+<div class="tools" hidden><label>Filter origin<input type="search" id="filter" placeholder="Airport code or city" autocomplete="off"></label>
+<label>Sort by<select id="sort"><option value="count">Most arrivals</option><option value="name">Airport code</option><option value="p90">Shortest 90th percentile</option><option value="share">Highest share within 30 min</option></select></label>
+<output id="total" aria-live="polite"></output></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Flights by origin">
+<table><caption class="sr">Flights by origin, signed delays in minutes</caption>
+<thead><tr><th scope="col">Origin</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="DEN" data-count="454" data-p90="56" data-share="0.8568281938"><th scope="row"><div class="place"><b>DEN</b><span>Denver, CO</span></div></th><td>454</td><td>−7</td><td>+56</td><td>85.7%</td><td>3</td><td>1</td></tr><tr data-name="ORD" data-count="361" data-p90="89" data-share="0.7451523546"><th scope="row"><div class="place"><b>ORD</b><span>Chicago, IL</span></div></th><td>361</td><td>+1</td><td>+89</td><td>74.5%</td><td>5</td><td>0</td></tr><tr data-name="SLC" data-count="335" data-p90="24" data-share="0.9044776119"><th scope="row"><div class="place"><b>SLC</b><span>Salt Lake City, UT</span></div></th><td>335</td><td>−9</td><td>+24</td><td>90.4%</td><td>0</td><td>2</td></tr><tr data-name="DFW" data-count="279" data-p90="89" data-share="0.7383512545"><th scope="row"><div class="place"><b>DFW</b><span>Dallas/Fort Worth, TX</span></div></th><td>279</td><td>+3</td><td>+89</td><td>73.8%</td><td>0</td><td>4</td></tr><tr data-name="LAX" data-count="244" data-p90="33" data-share="0.8893442623"><th scope="row"><div class="place"><b>LAX</b><span>Los Angeles, CA</span></div></th><td>244</td><td>−7</td><td>+33</td><td>88.9%</td><td>1</td><td>4</td></tr><tr data-name="SFO" data-count="144" data-p90="51" data-share="0.8541666667"><th scope="row"><div class="place"><b>SFO</b><span>San Francisco, CA</span></div></th><td>144</td><td>−8</td><td>+51</td><td>85.4%</td><td>1</td><td>0</td></tr><tr data-name="ATL" data-count="92" data-p90="69" data-share="0.7934782609"><th scope="row"><div class="place"><b>ATL</b><span>Atlanta, GA</span></div></th><td>92</td><td>−1</td><td>+69</td><td>79.3%</td><td>0</td><td>0</td></tr><tr data-name="CLT" data-count="92" data-p90="45" data-share="0.8478260870"><th scope="row"><div class="place"><b>CLT</b><span>Charlotte, NC</span></div></th><td>92</td><td>−3</td><td>+45</td><td>84.8%</td><td>0</td><td>0</td></tr><tr data-name="SEA" data-count="92" data-p90="19" data-share="0.9347826087"><th scope="row"><div class="place"><b>SEA</b><span>Seattle, WA</span></div></th><td>92</td><td>−8</td><td>+19</td><td>93.5%</td><td>0</td><td>0</td></tr><tr data-name="JFK" data-count="89" data-p90="123" data-share="0.7303370787"><th scope="row"><div class="place"><b>JFK</b><span>New York, NY</span></div></th><td>89</td><td>+3</td><td>+123</td><td>73.0%</td><td>2</td><td>1</td></tr><tr data-name="EWR" data-count="79" data-p90="105" data-share="0.6962025316"><th scope="row"><div class="place"><b>EWR</b><span>Newark, NJ</span></div></th><td>79</td><td>−1</td><td>+105</td><td>69.6%</td><td>8</td><td>0</td></tr><tr data-name="MSP" data-count="69" data-p90="17" data-share="0.9420289855"><th scope="row"><div class="place"><b>MSP</b><span>Minneapolis, MN</span></div></th><td>69</td><td>−11</td><td>+17</td><td>94.2%</td><td>0</td><td>0</td></tr><tr data-name="PDX" data-count="27"><th scope="row"><div class="place"><b>PDX</b><span>Portland, OR</span></div></th><td>27</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0</td></tr><tr data-name="SAN" data-count="27"><th scope="row"><div class="place"><b>SAN</b><span>San Diego, CA</span></div></th><td>27</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0</td></tr><tr data-name="IAH" data-count="14"><th scope="row"><div class="place"><b>IAH</b><span>Houston, TX</span></div></th><td>14</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0</td></tr><tr data-name="SJC" data-count="2"><th scope="row"><div class="place"><b>SJC</b><span>San Jose, CA</span></div></th><td>2</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p></section>
+<section><h2>How did the season change?</h2>
+<p>Rows use the flight date in the monthly file. An overnight flight can arrive on the next calendar day.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="Flights by month">
+<table><caption class="sr">Flights by month, signed delays in minutes</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="July" data-count="844" data-p90="61" data-share="0.8270142180"><th scope="row">July</th><td>844</td><td>−4</td><td>+61</td><td>82.7%</td><td>14</td><td>6</td></tr><tr data-name="August" data-count="833" data-p90="63" data-share="0.8031212485"><th scope="row">August</th><td>833</td><td>−3</td><td>+63</td><td>80.3%</td><td>4</td><td>2</td></tr><tr data-name="September" data-count="723" data-p90="52" data-share="0.8603042877"><th scope="row">September</th><td>723</td><td>−7</td><td>+52</td><td>86.0%</td><td>2</td><td>4</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p>
+<details><summary>Compare weekdays</summary>
+
+<div class="scroll" tabindex="0" role="region" aria-label="Flights by weekday">
+<table><caption class="sr">Flights by weekday, signed delays in minutes</caption>
+<thead><tr><th scope="col">Flight day</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="Monday" data-count="327" data-p90="61" data-share="0.8165137615"><th scope="row">Monday</th><td>327</td><td>−4</td><td>+61</td><td>81.7%</td><td>7</td><td>1</td></tr><tr data-name="Tuesday" data-count="306" data-p90="47" data-share="0.8692810458"><th scope="row">Tuesday</th><td>306</td><td>−7</td><td>+47</td><td>86.9%</td><td>4</td><td>1</td></tr><tr data-name="Wednesday" data-count="359" data-p90="51" data-share="0.8774373259"><th scope="row">Wednesday</th><td>359</td><td>−6</td><td>+51</td><td>87.7%</td><td>0</td><td>2</td></tr><tr data-name="Thursday" data-count="334" data-p90="61" data-share="0.8323353293"><th scope="row">Thursday</th><td>334</td><td>−5</td><td>+61</td><td>83.2%</td><td>2</td><td>0</td></tr><tr data-name="Friday" data-count="344" data-p90="50" data-share="0.8284883721"><th scope="row">Friday</th><td>344</td><td>−4</td><td>+50</td><td>82.8%</td><td>2</td><td>3</td></tr><tr data-name="Saturday" data-count="380" data-p90="73" data-share="0.8078947368"><th scope="row">Saturday</th><td>380</td><td>−5</td><td>+73</td><td>80.8%</td><td>3</td><td>4</td></tr><tr data-name="Sunday" data-count="350" data-p90="72" data-share="0.7742857143"><th scope="row">Sunday</th><td>350</td><td>−1</td><td>+72</td><td>77.4%</td><td>2</td><td>1</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p></details></section>
+<section class="source"><h2>Use the JAC data</h2>
+<p>This is a historical sample of reporting carriers. Gate times leave out deplaning, baggage collection, terminal transfers and onward boarding. A percentile alone cannot tell you whether a particular connection will work.</p>
+<p><a href="counts.json" download>Download JAC minute counts</a> · <a href="../methods/">Read the methods</a> · <a href="https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&amp;gnoyr_VQ=FGJ">BTS source table</a></p>
+<p>Already know how late the flight left? The <a href="https://gusgordon.github.io/flight-delay-recovery-mcp/">departure delay lookup</a> groups arrivals by time lost at departure.</p></section></main>
+<footer><div><strong>Arrival Windows</strong><span>U.S. domestic flights · Q3 2026</span></div>
+<div><a href="../airports.csv" download>Airport CSV</a><a href="../coverage.csv" download>Coverage</a><a href="../methods/">How to cite</a></div></footer>
+</body>
+</html>

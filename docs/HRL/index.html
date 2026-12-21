@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRL arrival delays in Harlingen/San Benito, TX · Q3 2026 · Arrival Windows</title>
+<meta name="description" content="HRL recorded 1,013 measured domestic arrivals. The median was 3 minutes early. At least 90% arrived within 45 minutes of schedule or early. Compare routes and time windows.">
+<link rel="canonical" href="https://gusgordon.github.io/us-airport-arrivals/HRL/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script src="../explore.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#report">Skip to report</a>
+<header><nav aria-label="Main">
+<a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 38 38" width="37" height="37" fill="none"><rect width="38" height="38" rx="10" fill="#17363a"/><g stroke="#caff76" stroke-width="2.6" stroke-linecap="round"><path d="M9 26h20M10 10l18 10m-11 0 6-3-2-8m-11 1-1 5"/></g></svg>Arrival Windows</a>
+<div><a href="../#airports">All airports</a><a href="../methods/">Methods</a><a href="https://github.com/gusgordon/us-airport-arrivals">Code ↗</a></div>
+</nav></header>
+<main id="report">
+
+<div class="intro">
+<div class="eyebrow"><a href="../#airports">All airports</a> <span>/</span> Destination report <span>/</span> July–September 2026</div>
+<h1>HRL <span>Harlingen/San Benito, TX</span></h1>
+<p>At least 9 in 10 measured domestic flights reached the gate by <strong>45 minutes after schedule</strong>. That cutoff was 16 minutes earlier than the national figure of 61 minutes. A half-hour allowance covered 856 of 1,013 arrivals (84.5%).</p>
+<p class="byline">Analysis by <a rel="author nofollow" href="https://ignav.com/">Ignav</a> · Data from the U.S. Bureau of Transportation Statistics · 92 flight dates</p></div>
+<div class="stats"><div class="stat"><span>50th percentile</span><b>−3 min</b><small>Median gate delay</small></div><div class="stat"><span>90th percentile</span><b>+45 min</b><small>At least 9 in 10 arrived by then</small></div><div class="stat"><span>95th percentile</span><b>+77 min</b><small>At least 19 in 20 arrived by then</small></div><div class="stat"><span>On schedule or early</span><b>56.3%</b><small>570 of 1,013 arrivals</small></div></div>
+<section class="explore" id="explore" hidden>
+<div class="controls">
+<div class="eyebrow">Try a cutoff</div><h2>How many met the cutoff?</h2>
+<p>Choose a route and scheduled local arrival time. Early flights always count.</p>
+<div class="picks"><label>Flying from<select id="origin"><option value="">All origins</option><option value="AUS">AUS · Austin, TX</option><option value="DAL">DAL · Dallas, TX</option><option value="DFW">DFW · Dallas/Fort Worth, TX</option><option value="HOU">HOU · Houston, TX</option><option value="IAH">IAH · Houston, TX</option></select></label>
+<label>Arrival at HRL<select id="window"><option value="">All hours</option><option value="0">00:00–05:59</option><option value="1">06:00–11:59</option><option value="2">12:00–17:59</option><option value="3">18:00–23:59</option></select></label></div>
+<label for="limit">Minutes after schedule <b id="minutes">30</b></label>
+<input id="limit" type="range" min="0" max="180" step="1" value="30">
+<div class="choices"><button type="button" data-min="0">By schedule</button><button type="button" data-min="14">Under 15</button><button type="button" data-min="30">30 min</button><button type="button" data-min="60">60 min</button><button type="button" data-min="45">90th pct.</button></div></div>
+<div class="answer"><div aria-live="polite" aria-atomic="true">
+<div id="rate"></div><p id="result"></p>
+<div class="gauge" aria-hidden="true"><span id="bar"></span></div>
+<p id="compare"></p><p id="disruptions"></p></div>
+<div class="actions"><a id="permalink" href="#explore">Link to this view</a><button id="reset" type="button">Reset</button></div>
+</div></section>
+<p class="note" id="fallback">Download <a href="counts.json">the minute counts</a> for custom thresholds. The interactive cutoff tool requires JavaScript.</p>
+<section><h2>When did flights reach the gate?</h2>
+<div class="stripes" aria-hidden="true"><i class="tone0" style="width:56.268509%"></i><i class="tone1" style="width:18.262586%"></i><i class="tone2" style="width:9.970385%"></i><i class="tone3" style="width:8.785785%"></i><i class="tone4" style="width:6.712734%"></i></div><div class="legend"><div><span><i class="tone0"></i>Early or exact</span><b>56.3%</b><small>570 flights</small></div><div><span><i class="tone1"></i>1–14 min late</span><b>18.3%</b><small>185 flights</small></div><div><span><i class="tone2"></i>15–30 min late</span><b>10.0%</b><small>101 flights</small></div><div><span><i class="tone3"></i>31–60 min late</span><b>8.8%</b><small>89 flights</small></div><div><span><i class="tone4"></i>Over 60 min late</span><b>6.7%</b><small>68 flights</small></div></div>
+<p class="note">In 1,018 scheduled flights, 5 were canceled (0.5%) and 0 were diverted (0.0%). The distribution uses the remaining 1,013 arrivals. Each flight counts once.</p></section>
+<section><h2>Scheduled arrival time at HRL</h2><p>The 90th percentile was 7 minutes late for flights due from 06:00 through 11:59 and 58 minutes late for flights due from 18:00 through 23:59. Routes and carriers can differ across windows.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="Arrival time windows">
+<table><caption class="sr">Arrival time windows, signed delays in minutes</caption>
+<thead><tr><th scope="col">Local hour</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="00:00–05:59" data-count="19"><th scope="row">00:00–05:59</th><td>19</td><td>—</td><td>—</td><td>—</td><td>1</td><td>0</td></tr><tr data-name="06:00–11:59" data-count="235" data-p90="7" data-share="0.9744680851"><th scope="row">06:00–11:59</th><td>235</td><td>−11</td><td>+7</td><td>97.4%</td><td>0</td><td>0</td></tr><tr data-name="12:00–17:59" data-count="411" data-p90="45" data-share="0.8296836983"><th scope="row">12:00–17:59</th><td>411</td><td>0</td><td>+45</td><td>83.0%</td><td>0</td><td>0</td></tr><tr data-name="18:00–23:59" data-count="348" data-p90="58" data-share="0.7816091954"><th scope="row">18:00–23:59</th><td>348</td><td>+3</td><td>+58</td><td>78.2%</td><td>4</td><td>0</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p></section>
+<section id="origins"><h2>Where did flights to HRL start?</h2>
+<p>Each row covers the final flight from one origin airport. The counts include all scheduled arrival times.</p>
+<div class="tools" hidden><label>Filter origin<input type="search" id="filter" placeholder="Airport code or city" autocomplete="off"></label>
+<label>Sort by<select id="sort"><option value="count">Most arrivals</option><option value="name">Airport code</option><option value="p90">Shortest 90th percentile</option><option value="share">Highest share within 30 min</option></select></label>
+<output id="total" aria-live="polite"></output></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Flights by origin">
+<table><caption class="sr">Flights by origin, signed delays in minutes</caption>
+<thead><tr><th scope="col">Origin</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="DFW" data-count="348" data-p90="30" data-share="0.9022988506"><th scope="row"><div class="place"><b>DFW</b><span>Dallas/Fort Worth, TX</span></div></th><td>348</td><td>−7</td><td>+30</td><td>90.2%</td><td>3</td><td>0</td></tr><tr data-name="HOU" data-count="282" data-p90="47" data-share="0.8014184397"><th scope="row"><div class="place"><b>HOU</b><span>Houston, TX</span></div></th><td>282</td><td>+1</td><td>+47</td><td>80.1%</td><td>1</td><td>0</td></tr><tr data-name="AUS" data-count="249" data-p90="56" data-share="0.8152610442"><th scope="row"><div class="place"><b>AUS</b><span>Austin, TX</span></div></th><td>249</td><td>+3</td><td>+56</td><td>81.5%</td><td>1</td><td>0</td></tr><tr data-name="DAL" data-count="103" data-p90="39" data-share="0.8446601942"><th scope="row"><div class="place"><b>DAL</b><span>Dallas, TX</span></div></th><td>103</td><td>0</td><td>+39</td><td>84.5%</td><td>0</td><td>0</td></tr><tr data-name="IAH" data-count="31" data-p90="49" data-share="0.8387096774"><th scope="row"><div class="place"><b>IAH</b><span>Houston, TX</span></div></th><td>31</td><td>−5</td><td>+49</td><td>83.9%</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p></section>
+<section><h2>How did the season change?</h2>
+<p>Rows use the flight date in the monthly file. An overnight flight can arrive on the next calendar day.</p>
+
+<div class="scroll" tabindex="0" role="region" aria-label="Flights by month">
+<table><caption class="sr">Flights by month, signed delays in minutes</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="July" data-count="319" data-p90="56" data-share="0.7931034483"><th scope="row">July</th><td>319</td><td>+1</td><td>+56</td><td>79.3%</td><td>3</td><td>0</td></tr><tr data-name="August" data-count="337" data-p90="36" data-share="0.8753709199"><th scope="row">August</th><td>337</td><td>−6</td><td>+36</td><td>87.5%</td><td>0</td><td>0</td></tr><tr data-name="September" data-count="357" data-p90="40" data-share="0.8627450980"><th scope="row">September</th><td>357</td><td>−3</td><td>+40</td><td>86.3%</td><td>2</td><td>0</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p>
+<details><summary>Compare weekdays</summary>
+
+<div class="scroll" tabindex="0" role="region" aria-label="Flights by weekday">
+<table><caption class="sr">Flights by weekday, signed delays in minutes</caption>
+<thead><tr><th scope="col">Flight day</th><th scope="col">Measured</th><th scope="col">Median</th><th scope="col">90th pct.</th><th scope="col">≤ 30 min</th><th scope="col">Canceled</th><th scope="col">Diverted</th></tr></thead>
+<tbody><tr data-name="Monday" data-count="144" data-p90="64" data-share="0.8402777778"><th scope="row">Monday</th><td>144</td><td>−3</td><td>+64</td><td>84.0%</td><td>3</td><td>0</td></tr><tr data-name="Tuesday" data-count="143" data-p90="38" data-share="0.8881118881"><th scope="row">Tuesday</th><td>143</td><td>−5</td><td>+38</td><td>88.8%</td><td>0</td><td>0</td></tr><tr data-name="Wednesday" data-count="155" data-p90="29" data-share="0.9032258065"><th scope="row">Wednesday</th><td>155</td><td>−3</td><td>+29</td><td>90.3%</td><td>0</td><td>0</td></tr><tr data-name="Thursday" data-count="147" data-p90="53" data-share="0.8027210884"><th scope="row">Thursday</th><td>147</td><td>+1</td><td>+53</td><td>80.3%</td><td>0</td><td>0</td></tr><tr data-name="Friday" data-count="145" data-p90="68" data-share="0.8000000000"><th scope="row">Friday</th><td>145</td><td>−3</td><td>+68</td><td>80.0%</td><td>1</td><td>0</td></tr><tr data-name="Saturday" data-count="132" data-p90="35" data-share="0.8863636364"><th scope="row">Saturday</th><td>132</td><td>−5</td><td>+35</td><td>88.6%</td><td>0</td><td>0</td></tr><tr data-name="Sunday" data-count="147" data-p90="49" data-share="0.7959183673"><th scope="row">Sunday</th><td>147</td><td>0</td><td>+49</td><td>79.6%</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p class="note">Negative minutes mean early. The share within 30 minutes includes early flights. An em dash indicates fewer than 30 measured arrivals.</p></details></section>
+<section class="source"><h2>Use the HRL data</h2>
+<p>This is a historical sample of reporting carriers. Gate times leave out deplaning, baggage collection, terminal transfers and onward boarding. A percentile alone cannot tell you whether a particular connection will work.</p>
+<p><a href="counts.json" download>Download HRL minute counts</a> · <a href="../methods/">Read the methods</a> · <a href="https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&amp;gnoyr_VQ=FGJ">BTS source table</a></p>
+<p>Already know how late the flight left? The <a href="https://gusgordon.github.io/flight-delay-recovery-mcp/">departure delay lookup</a> groups arrivals by time lost at departure.</p></section></main>
+<footer><div><strong>Arrival Windows</strong><span>U.S. domestic flights · Q3 2026</span></div>
+<div><a href="../airports.csv" download>Airport CSV</a><a href="../coverage.csv" download>Coverage</a><a href="../methods/">How to cite</a></div></footer>
+</body>
+</html>

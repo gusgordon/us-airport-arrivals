@@ -1,0 +1,356 @@
+airport,city,measured,dates_with_arrivals,included
+ABE,"Allentown/Bethlehem/Easton, PA",1017,92,1
+ABI,"Abilene, TX",812,92,1
+ABQ,"Albuquerque, NM",6283,92,1
+ABR,"Aberdeen, SD",183,92,0
+ACK,"Nantucket, MA",1225,89,1
+ACT,"Waco, TX",273,92,1
+ACV,"Arcata/Eureka, CA",641,92,1
+ACY,"Atlantic City, NJ",133,62,0
+ADK,"Adak Island, AK",27,27,0
+ADQ,"Kodiak, AK",272,92,1
+AEX,"Alexandria, LA",455,92,1
+AGS,"Augusta, GA",469,92,1
+AKN,"King Salmon, AK",112,91,0
+ALB,"Albany, NY",3276,92,1
+ALO,"Waterloo, IA",122,74,0
+AMA,"Amarillo, TX",1298,92,1
+ANC,"Anchorage, AK",6587,92,1
+APN,"Alpena, MI",160,92,0
+ASE,"Aspen, CO",2030,92,1
+ATL,"Atlanta, GA",78993,92,1
+ATW,"Appleton, WI",1768,92,1
+ATY,"Watertown, SD",184,92,0
+AUS,"Austin, TX",22681,92,1
+AVL,"Asheville, NC",2743,92,1
+AVP,"Scranton/Wilkes-Barre, PA",423,92,1
+AZA,"Phoenix, AZ",1239,92,1
+AZO,"Kalamazoo, MI",454,84,1
+BDL,"Hartford, CT",5204,92,1
+BET,"Bethel, AK",180,92,0
+BFF,"Scottsbluff, NE",154,92,0
+BFL,"Bakersfield, CA",805,92,1
+BGM,"Binghamton, NY",91,91,0
+BGR,"Bangor, ME",1432,89,1
+BHM,"Birmingham, AL",4382,92,1
+BIH,"Bishop, CA",80,80,0
+BIL,"Billings, MT",1225,92,1
+BIS,"Bismarck/Mandan, ND",1011,92,1
+BJI,"Bemidji, MN",182,92,0
+BLI,"Bellingham, WA",513,92,1
+BLV,"Belleville, IL",398,90,1
+BMI,"Bloomington/Normal, IL",410,92,1
+BNA,"Nashville, TN",28609,92,1
+BOI,"Boise, ID",5999,92,1
+BOS,"Boston, MA",36729,92,1
+BPT,"Beaumont/Port Arthur, TX",185,92,0
+BQN,"Aguadilla, PR",601,92,1
+BRD,"Brainerd, MN",160,92,0
+BRO,"Brownsville, TX",339,92,1
+BRW,"Barrow, AK",90,90,0
+BTM,"Butte, MT",181,92,0
+BTR,"Baton Rouge, LA",991,92,1
+BTV,"Burlington, VT",1781,92,1
+BUF,"Buffalo, NY",5363,92,1
+BUR,"Burbank, CA",7602,92,1
+BWI,"Baltimore, MD",23149,92,1
+BZN,"Bozeman, MT",3696,92,1
+CAE,"Columbia, SC",1450,92,1
+CAK,"Akron, OH",1307,92,1
+CDC,"Cedar City, UT",160,92,0
+CDV,"Cordova, AK",182,92,0
+CHA,"Chattanooga, TN",1307,92,1
+CHO,"Charlottesville, VA",385,92,1
+CHS,"Charleston, SC",5965,92,1
+CID,"Cedar Rapids/Iowa City, IA",2128,92,1
+CIU,"Sault Ste. Marie, MI",225,90,1
+CKB,"Clarksburg/Fairmont, WV",240,92,1
+CLD,"Carlsbad, CA",678,92,1
+CLE,"Cleveland, OH",10318,92,1
+CLL,"College Station/Bryan, TX",275,92,1
+CLT,"Charlotte, NC",44338,92,1
+CMH,"Columbus, OH",11307,92,1
+CMI,"Champaign/Urbana, IL",442,92,1
+CMX,"Hancock/Houghton, MI",211,92,1
+COD,"Cody, WY",348,92,1
+COS,"Colorado Springs, CO",3521,92,1
+COU,"Columbia, MO",972,92,1
+CPR,"Casper, WY",709,92,1
+CRP,"Corpus Christi, TX",1104,92,1
+CRW,"Charleston/Dunbar, WV",591,92,1
+CSG,"Columbus, GA",20,19,0
+CVG,"Cincinnati, OH",8906,92,1
+CWA,"Mosinee, WI",265,92,1
+CYS,"Cheyenne, WY",180,92,0
+DAB,"Daytona Beach, FL",845,92,1
+DAL,"Dallas, TX",17205,92,1
+DAY,"Dayton, OH",2016,92,1
+DCA,"Washington, DC",33873,92,1
+DDC,"Dodge City, KS",154,92,0
+DEC,"Decatur, IL",153,91,0
+DEN,"Denver, CO",83529,92,1
+DFW,"Dallas/Fort Worth, TX",81425,92,1
+DIK,"Dickinson, ND",154,91,0
+DJT,"West Palm Beach/Palm Beach, FL",3855,61,1
+DLG,"Dillingham, AK",88,88,0
+DLH,"Duluth, MN",700,92,1
+DRO,"Durango, CO",1244,92,1
+DSM,"Des Moines, IA",3915,92,1
+DTW,"Detroit, MI",29503,92,1
+DVL,"Devils Lake, ND",146,86,0
+EAR,"Kearney, NE",244,92,1
+EAU,"Eau Claire, WI",154,91,0
+ECP,"Panama City, FL",2869,92,1
+EGE,"Eagle, CO",558,92,1
+EKO,"Elko, NV",146,92,0
+ELM,"Elmira/Corning, NY",364,92,1
+ELP,"El Paso, TX",4119,92,1
+ERI,"Erie, PA",86,86,0
+ESC,"Escanaba, MI",156,91,0
+EUG,"Eugene, OR",2674,92,1
+EVV,"Evansville, IN",506,92,1
+EWN,"New Bern/Morehead/Beaufort, NC",22,22,0
+EWR,"Newark, NJ",27588,92,1
+EYW,"Key West, FL",1574,92,1
+FAI,"Fairbanks, AK",1193,92,1
+FAR,"Fargo, ND",1697,92,1
+FAT,"Fresno, CA",3475,92,1
+FAY,"Fayetteville, NC",70,70,0
+FCA,"Kalispell, MT",1506,80,1
+FLG,"Flagstaff, AZ",374,92,1
+FLL,"Fort Lauderdale, FL",19584,92,1
+FMN,"Farmington, NM",91,91,0
+FNT,"Flint, MI",616,92,1
+FOD,"Fort Dodge, IA",179,92,0
+FSD,"Sioux Falls, SD",2068,92,1
+FSM,"Fort Smith, AR",300,92,1
+FWA,"Fort Wayne, IN",1344,92,1
+GCC,"Gillette, WY",238,92,1
+GCK,"Garden City, KS",182,92,0
+GEG,"Spokane, WA",4888,92,1
+GFK,"Grand Forks, ND",352,92,1
+GGG,"Longview, TX",181,92,0
+GJT,"Grand Junction, CO",1297,92,1
+GNV,"Gainesville, FL",699,92,1
+GPT,"Gulfport/Biloxi, MS",750,92,1
+GRB,"Green Bay, WI",1303,92,1
+GRI,"Grand Island, NE",222,92,1
+GRK,"Killeen, TX",506,92,1
+GRR,"Grand Rapids, MI",4816,92,1
+GSO,"Greensboro/High Point, NC",2246,92,1
+GSP,"Greer, SC",3443,88,1
+GST,"Gustavus, AK",59,59,0
+GTF,"Great Falls, MT",493,92,1
+GTR,"Columbus, MS",92,92,0
+GUC,"Gunnison, CO",344,92,1
+GUF,"Gulf Shores, AL",306,73,1
+GUM,"Guam, TT",178,91,0
+HDN,"Hayden, CO",384,92,1
+HEZ,"Natchez, MS",77,77,0
+HGR,"Hagerstown, MD",86,53,0
+HHH,"Hilton Head, SC",826,92,1
+HIB,"Hibbing, MN",158,92,0
+HLN,"Helena, MT",364,92,1
+HNL,"Honolulu, HI",14242,92,1
+HOB,"Hobbs, NM",88,88,0
+HOU,"Houston, TX",13096,92,1
+HPN,"White Plains, NY",2426,92,1
+HRL,"Harlingen/San Benito, TX",1013,92,1
+HSV,"Huntsville, AL",2044,92,1
+HTS,"Ashland, WV",122,61,0
+HYA,"Hyannis, MA",289,70,1
+HYS,"Hays, KS",118,71,0
+IAD,"Washington, DC",14550,92,1
+IAG,"Niagara Falls, NY",74,60,0
+IAH,"Houston, TX",29085,92,1
+ICT,"Wichita, KS",3070,92,1
+IDA,"Idaho Falls, ID",1535,92,1
+ILM,"Wilmington, NC",2108,92,1
+IMT,"Iron Mountain/Kingsfd, MI",182,92,0
+IND,"Indianapolis, IN",11743,92,1
+INL,"International Falls, MN",185,92,0
+ISP,"Islip, NY",1247,92,1
+ITO,"Hilo, HI",1587,91,1
+JAC,"Jackson, WY",2400,92,1
+JAN,"Jackson/Vicksburg, MS",1510,92,1
+JAX,"Jacksonville, FL",7240,92,1
+JFK,"New York, NY",24570,92,1
+JLN,"Joplin, MO",152,90,0
+JMS,"Jamestown, ND",133,77,0
+JNU,"Juneau, AK",1453,92,1
+JST,"Johnstown, PA",152,91,0
+KOA,"Kona, HI",3992,92,1
+KTN,"Ketchikan, AK",685,92,1
+LAF,"Lafayette, IN",139,92,0
+LAN,"Lansing, MI",432,92,1
+LAR,"Laramie, WY",153,91,0
+LAS,"Las Vegas, NV",41273,92,1
+LAW,"Lawton/Fort Sill, OK",270,92,1
+LAX,"Los Angeles, CA",48910,92,1
+LBB,"Lubbock, TX",1661,92,1
+LBF,"North Platte, NE",151,90,0
+LBL,"Liberal, KS",158,92,0
+LCH,"Lake Charles, LA",277,92,1
+LCK,"Columbus, OH",330,86,1
+LEX,"Lexington, KY",2570,92,1
+LFT,"Lafayette, LA",521,92,1
+LGA,"New York, NY",30519,92,1
+LGB,"Long Beach, CA",3650,92,1
+LIH,"Lihue, HI",4021,92,1
+LIT,"Little Rock, AR",3435,92,1
+LNK,"Lincoln, NE",1056,92,1
+LNS,"Lancaster, PA",152,89,0
+LRD,"Laredo, TX",408,92,1
+LSE,"La Crosse, WI",312,92,1
+LWB,"Lewisburg, WV",178,92,0
+LWS,"Lewiston, ID",184,92,0
+LYH,"Lynchburg, VA",181,92,0
+MAF,"Midland/Odessa, TX",2179,92,1
+MBS,"Saginaw/Bay City/Midland, MI",517,92,1
+MCI,"Kansas City, MO",13181,92,1
+MCO,"Orlando, FL",35151,92,1
+MCW,"Mason City, IA",151,90,0
+MDT,"Harrisburg, PA",1538,92,1
+MDW,"Chicago, IL",20004,92,1
+MEI,"Meridian, MS",157,92,0
+MEM,"Memphis, TN",6197,92,1
+MFE,"Mission/McAllen/Edinburg, TX",1343,92,1
+MFR,"Medford, OR",1545,92,1
+MGM,"Montgomery, AL",511,92,1
+MGW,"Morgantown, WV",152,91,0
+MHK,"Manhattan/Ft. Riley, KS",416,92,1
+MHT,"Manchester, NH",1484,92,1
+MIA,"Miami, FL",24808,92,1
+MKE,"Milwaukee, WI",7798,92,1
+MLB,"Melbourne, FL",647,92,1
+MLI,"Moline, IL",1020,92,1
+MLU,"Monroe, LA",363,92,1
+MOB,"Mobile, AL",569,92,1
+MOT,"Minot, ND",706,92,1
+MQT,"Marquette, MI",349,91,1
+MRY,"Monterey, CA",1267,92,1
+MSN,"Madison, WI",3768,92,1
+MSO,"Missoula, MT",1671,92,1
+MSP,"Minneapolis, MN",31150,92,1
+MSY,"New Orleans, LA",10335,92,1
+MTJ,"Montrose/Delta, CO",618,92,1
+MVY,"Martha's Vineyard, MA",762,90,1
+MWA,"Marion/Herrin, IL",38,22,0
+MYR,"Myrtle Beach, SC",3325,92,1
+OAJ,"Jacksonville/Camp Lejeune, NC",320,92,1
+OAK,"Oakland, CA",7970,92,1
+OGG,"Kahului, HI",6405,92,1
+OKC,"Oklahoma City, OK",5974,92,1
+OMA,"Omaha, NE",6648,92,1
+OME,"Nome, AK",90,90,0
+ONT,"Ontario, CA",6708,92,1
+ORD,"Chicago, IL",95188,92,1
+ORF,"Norfolk, VA",5409,92,1
+ORH,"Worcester, MA",169,85,0
+OTH,"North Bend/Coos Bay, OR",182,92,0
+OTZ,"Kotzebue, AK",87,87,0
+PAE,"Everett, WA",274,88,1
+PAH,"Paducah, KY",184,92,0
+PBG,"Plattsburgh, NY",69,52,0
+PBI,"West Palm Beach/Palm Beach, FL",1976,31,0
+PDX,"Portland, OR",18433,92,1
+PGD,"Punta Gorda, FL",1289,92,1
+PHL,"Philadelphia, PA",27701,92,1
+PHX,"Phoenix, AZ",44587,92,1
+PIA,"Peoria, IL",1229,92,1
+PIB,"Hattiesburg/Laurel, MS",157,92,0
+PIE,"St. Petersburg, FL",2117,92,1
+PIH,"Pocatello, ID",170,92,0
+PIR,"Pierre, SD",151,92,0
+PIT,"Pittsburgh, PA",10747,92,1
+PLN,"Pellston, MI",309,92,1
+PNS,"Pensacola, FL",3490,92,1
+PQI,"Presque Isle/Houlton, ME",88,88,0
+PRC,"Prescott, AZ",247,92,1
+PSC,"Pasco/Kennewick/Richland, WA",1567,92,1
+PSE,"Ponce, PR",215,92,1
+PSG,"Petersburg, AK",182,92,0
+PSM,"Portsmouth, NH",87,67,0
+PSP,"Palm Springs, CA",2356,92,1
+PVD,"Providence, RI",3872,92,1
+PVU,"Provo, UT",686,92,1
+PWM,"Portland, ME",3624,92,1
+RAP,"Rapid City, SD",2023,92,1
+RDD,"Redding, CA",465,92,1
+RDM,"Bend/Redmond, OR",1714,92,1
+RDU,"Raleigh/Durham, NC",13407,92,1
+RFD,"Rockford, IL",239,85,1
+RHI,"Rhinelander, WI",256,92,1
+RIC,"Richmond, VA",4598,92,1
+RIW,"Riverton/Lander, WY",180,92,0
+RKS,"Rock Springs, WY",182,92,0
+RNO,"Reno, NV",5953,92,1
+ROA,"Roanoke, VA",687,92,1
+ROC,"Rochester, NY",2636,92,1
+ROW,"Roswell, NM",467,92,1
+RST,"Rochester, MN",330,92,1
+RSW,"Fort Myers, FL",5576,92,1
+SAF,"Santa Fe, NM",1246,92,1
+SAN,"San Diego, CA",27400,92,1
+SAT,"San Antonio, TX",9807,92,1
+SAV,"Savannah, GA",4613,92,1
+SBA,"Santa Barbara, CA",2291,92,1
+SBN,"South Bend, IN",1979,92,1
+SBP,"San Luis Obispo, CA",1040,92,1
+SCC,"Deadhorse, AK",126,78,0
+SCE,"State College, PA",165,92,0
+SCK,"Stockton, CA",124,66,0
+SDF,"Louisville, KY",5761,92,1
+SEA,"Seattle, WA",46388,92,1
+SFB,"Sanford, FL",2365,92,1
+SFO,"San Francisco, CA",39876,92,1
+SGF,"Springfield, MO",2481,92,1
+SGU,"St. George, UT",1088,87,1
+SHD,"Staunton, VA",181,92,0
+SHR,"Sheridan, WY",181,92,0
+SHV,"Shreveport, LA",1744,92,1
+SIT,"Sitka, AK",405,92,1
+SJC,"San Jose, CA",11151,92,1
+SJT,"San Angelo, TX",272,92,1
+SJU,"San Juan, PR",8247,92,1
+SLC,"Salt Lake City, UT",29599,92,1
+SLN,"Salina, KS",244,92,1
+SMF,"Sacramento, CA",14445,92,1
+SMX,"Santa Maria, CA",26,26,0
+SNA,"Santa Ana, CA",11501,92,1
+SPI,"Springfield, IL",193,92,0
+SPN,"Saipan, TT",88,88,0
+SPS,"Wichita Falls, TX",184,92,0
+SRQ,"Sarasota/Bradenton, FL",2973,92,1
+STC,"St. Cloud, MN",15,15,0
+STL,"St. Louis, MO",15843,92,1
+STS,"Santa Rosa, CA",1858,92,1
+STT,"Charlotte Amalie, VI",874,92,1
+STX,"Christiansted, VI",237,92,1
+SUN,"Sun Valley/Hailey/Ketchum, ID",741,92,1
+SUX,"Sioux City, IA",222,92,1
+SWF,"Newburgh/Poughkeepsie, NY",159,69,0
+SWO,"Stillwater, OK",183,92,0
+SYR,"Syracuse, NY",2745,92,1
+TLH,"Tallahassee, FL",1223,92,1
+TOL,"Toledo, OH",70,67,0
+TPA,"Tampa, FL",16727,92,1
+TRI,"Bristol/Johnson City/Kingsport, TN",505,92,1
+TTN,"Trenton, NJ",287,89,1
+TUL,"Tulsa, OK",4459,92,1
+TUS,"Tucson, AZ",4209,92,1
+TVC,"Traverse City, MI",2270,92,1
+TWF,"Twin Falls, ID",232,92,1
+TXK,"Texarkana, AR",184,92,0
+TYR,"Tyler, TX",275,92,1
+TYS,"Knoxville, TN",3875,92,1
+USA,"Concord, NC",156,72,0
+VCT,"Victoria, TX",157,92,0
+VPS,"Valparaiso, FL",3325,92,1
+VRB,"Vero Beach, FL",223,85,1
+WRG,"Wrangell, AK",181,92,0
+WYS,"West Yellowstone, MT",227,92,1
+XNA,"Fayetteville, AR",3960,92,1
+XWA,"Williston, ND",504,92,1
+YAK,"Yakutat, AK",182,92,0
+YUM,"Yuma, AZ",334,92,1
