@@ -1,0 +1,58 @@
+{
+  "itineraries": [
+    {
+      "price": {
+        "amount": 245,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "segments": [
+          {
+            "departure_airport": "JFK",
+            "arrival_airport": "SFO",
+            "arrival_time_local": "2027-01-20T17:55:00",
+            "arrival_timezone": "America/Los_Angeles",
+            "arrival_time_utc": "2027-01-21T01:55:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 229,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "segments": [
+          {
+            "departure_airport": "JFK",
+            "arrival_airport": "SFO",
+            "arrival_time_local": "2027-01-20T18:05:00",
+            "arrival_timezone": "America/Los_Angeles",
+            "arrival_time_utc": "2027-01-21T02:05:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "price": {
+        "amount": 169,
+        "currency": "USD",
+        "status": "verified"
+      },
+      "outbound": {
+        "segments": [
+          {
+            "departure_airport": "JFK",
+            "arrival_airport": "SFO",
+            "arrival_time_local": "2027-01-20T18:33:00",
+            "arrival_timezone": "America/Los_Angeles",
+            "arrival_time_utc": "2027-01-21T02:33:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}
